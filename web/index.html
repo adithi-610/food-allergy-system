@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MessGuard Control Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-one" aria-hidden="true"></div>
+  <div class="bg-orb orb-two" aria-hidden="true"></div>
+
+  <header class="topbar container">
+    <div>
+      <p class="kicker">Dual UI Platform</p>
+      <h1>MessGuard Control Panel</h1>
+      <p class="subtitle">Manage student records and run allergen safety intelligence in real-time.</p>
+    </div>
+    <div class="status-pill" id="dbStatus">Checking DB...</div>
+  </header>
+
+  <main class="container">
+    <section class="tabs card">
+      <button class="tab-btn active" data-tab="students">Student Desk</button>
+      <button class="tab-btn" data-tab="queries">Allergy Insights</button>
+    </section>
+
+    <section id="studentsPanel" class="card panel active">
+      <div class="panel-head">
+        <h2>Student Desk</h2>
+        <button id="refreshStudents" class="btn ghost">Refresh</button>
+      </div>
+
+      <form id="studentForm" class="form-grid">
+        <input type="hidden" id="studentId">
+        <label>
+          Name
+          <input id="name" required placeholder="e.g. Nisha Arora">
+        </label>
+        <label>
+          Hostel
+          <input id="hostel" required placeholder="e.g. Hostel B">
+        </label>
+        <label>
+          Contact
+          <input id="contact" required placeholder="e.g. 9876543210">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="saveBtn">Save Student</button>
+          <button type="button" class="btn ghost" id="cancelEdit">Clear</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Hostel</th>
+              <th>Contact</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="queriesPanel" class="card panel">
+      <div class="panel-head">
+        <h2>Allergy Insights</h2>
+      </div>
+
+      <div class="query-grid">
+        <article class="query-card">
+          <h3>Allergens In Food</h3>
+          <p>Find all allergens mapped to a specific food item.</p>
+          <div class="inline-row">
+            <input id="foodNameInput" placeholder="e.g. Mac and Cheese">
+            <button class="btn accent" id="runFoodAllergens">Run</button>
+          </div>
+          <pre id="foodAllergensOut" class="result"></pre>
+        </article>
+
+        <article class="query-card">
+          <h3>Unsafe Foods For Student</h3>
+          <p>Identify which foods a student should avoid.</p>
+          <div class="inline-row">
+            <input id="unsafeStudentId" type="number" min="1" placeholder="Student ID">
+            <button class="btn danger" id="runUnsafe">Run</button>
+          </div>
+          <pre id="unsafeOut" class="result"></pre>
+        </article>
+
+        <article class="query-card">
+          <h3>Safe Foods For Student</h3>
+          <p>List food options that are safe for a given student.</p>
+          <div class="inline-row">
+            <input id="safeStudentId" type="number" min="1" placeholder="Student ID">
+            <button class="btn success" id="runSafe">Run</button>
+          </div>
+          <pre id="safeOut" class="result"></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <template id="rowTemplate">
+    <tr>
+      <td class="sid"></td>
+      <td class="sname"></td>
+      <td class="shostel"></td>
+      <td class="scontact"></td>
+      <td>
+        <div class="action-row">
+          <button class="btn mini ghost edit-btn">Edit</button>
+          <button class="btn mini danger del-btn">Delete</button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
